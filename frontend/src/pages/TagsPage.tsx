@@ -3,7 +3,8 @@ import { PageHeader } from '../components/PageHeader';
 import { LoadingState } from '../components/LoadingState';
 import { ErrorState } from '../components/ErrorState';
 import { EmptyState } from '../components/EmptyState';
-import { Alert, AlertColor, Box, Button, Chip, Snackbar, Stack, TextField, Typography } from '@mui/material';
+import { Alert, Box, Button, Chip, Snackbar, Stack, TextField, Typography } from '@mui/material';
+import type { AlertColor } from '@mui/material';
 import { useTags } from '../hooks/useTags';
 import { extrairErro } from '../services/api';
 

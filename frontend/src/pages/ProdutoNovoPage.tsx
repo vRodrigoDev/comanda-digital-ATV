@@ -42,7 +42,7 @@ export default function ProdutoNovoPage() {
 
     try {
       setSubmitting(true);
-      await criar(nome.trim(), priceNum);
+      await criar(name.trim(), priceNum);
       setSnackbarMessage('Produto criado com sucesso!');
       setSnackbarSeverity('success');
       setSnackbarOpen(true);
