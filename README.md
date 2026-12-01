@@ -46,3 +46,39 @@ Foi adotada a **Arquitetura em Camadas** tradicional do Spring Boot:
 - Vitor Rodrigo de Assis Cavalcanti Buarque (`vRodrigoDev`)
 - Abraão (`abraao488`)
 - André Luiz Coelho (`amdre2`)
+
+## Front-end
+
+O front-end fica em [`frontend/`](./frontend/README.md) e usa **React 19 + TypeScript + Vite 8 + MUI + react-router-dom + Axios**.
+
+### Rodando backend e front juntos
+
+1. Backend (na raiz do repositório, com Java 21 e Maven):
+
+   ```bash
+   mvn spring-boot:run
+   ```
+
+   A API REST sobe em `http://localhost:8080` (H2 em memória).
+
+2. Front-end (em outra aba do terminal, dentro de `frontend/`):
+
+   ```bash
+   npm install
+   npm run dev
+   ```
+
+   A interface sobe em `http://localhost:5173`. O Vite faz proxy de `/produtos`, `/tags` e `/api` para a porta 8080.
+
+Validação do front: `npm run build` e `npm run lint` dentro de `frontend/`.
+
+### Telas e rotas
+
+| Rota | Tela |
+| --- | --- |
+| `/` | Dashboard com indicadores e atalhos |
+| `/cardapio` | Cardápio com busca, filtros, pausar/reativar e associar tags |
+| `/produtos/novo` | Cadastro de produto |
+| `/mesas` | Mesas com filtro todas/livres e cadastro |
+| `/tags` | Lista e cadastro de tags |
+| `/sobre` | Sobre o projeto, tecnologias e integrantes |
