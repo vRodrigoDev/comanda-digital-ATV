@@ -33,7 +33,7 @@ Foi adotada a **Arquitetura em Camadas** tradicional do Spring Boot:
 
 ## Diagrama de Classes UML
 
-![Diagrama de Classes UML](./diagrama-classes.png.png)
+![Diagrama de Classes UML](./diagrama-classes.png)
 
 ## Instruções para Execução
 
