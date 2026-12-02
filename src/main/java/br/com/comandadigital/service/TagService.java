@@ -21,7 +21,7 @@ public class TagService {
 
     public TagResponse criarTag(String nome) {
         String nomeNormalizado = nome == null ? "" : nome.trim().toUpperCase();
-        TagProduto salva = tagRepository.findByNome(nomeNormalizado)
+        TagProduto salva = tagRepository.findByNomeIgnoreCase(nomeNormalizado)
                 .orElseGet(() -> tagRepository.save(new TagProduto(nomeNormalizado)));
         return new TagResponse(salva.getId(), salva.getNome());
     }

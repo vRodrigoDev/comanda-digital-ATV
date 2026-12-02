@@ -3,6 +3,7 @@ package br.com.comandadigital.controller;
 import br.com.comandadigital.dto.TagRequest;
 import br.com.comandadigital.dto.TagResponse;
 import br.com.comandadigital.service.TagService;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.validation.annotation.Validated;

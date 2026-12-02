@@ -2,8 +2,12 @@ package br.com.comandadigital.controller;
 
 import br.com.comandadigital.dto.CriarMesaRequest;
 import br.com.comandadigital.dto.MesaResponse;
+import br.com.comandadigital.domain.Mesa;
 import br.com.comandadigital.service.MesaService;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 

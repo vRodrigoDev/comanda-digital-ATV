@@ -4,6 +4,7 @@ import br.com.comandadigital.dto.AssociarTagsRequest;
 import br.com.comandadigital.dto.ProdutoRequest;
 import br.com.comandadigital.dto.ProdutoResponse;
 import br.com.comandadigital.service.ProdutoService;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.validation.annotation.Validated;
