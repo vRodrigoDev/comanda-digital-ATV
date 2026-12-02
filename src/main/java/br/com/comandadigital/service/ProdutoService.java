@@ -1,6 +1,6 @@
 package br.com.comandadigital.service;
 
-import br.com.comandadigital.controller.dto.ProdutoResponse;
+import br.com.comandadigital.dto.ProdutoResponse;
 import br.com.comandadigital.domain.Produto;
 import br.com.comandadigital.domain.TagProduto;
 import br.com.comandadigital.repository.ProdutoRepository;
