@@ -4,8 +4,7 @@ import br.com.comandadigital.domain.Produto;
 import br.com.comandadigital.domain.TagProduto;
 
 import java.math.BigDecimal;
-import java.util.Set;
-import java.util.TreeSet;
+import java.util.List;
 import java.util.stream.Collectors;
 
 public record ProdutoResponse(
@@ -13,12 +12,13 @@ public record ProdutoResponse(
         String nome,
         BigDecimal preco,
         boolean disponivel,
-        Set<String> tags
+        List<String> tags
 ) {
     public static ProdutoResponse from(Produto produto) {
-        Set<String> nomesTags = produto.getTags().stream()
+        List<String> nomesTags = produto.getTags().stream()
                 .map(TagProduto::getNome)
-                .collect(Collectors.toCollection(TreeSet::new));
+                .sorted()
+                .toList();
         return new ProdutoResponse(
                 produto.getId(),
                 produto.getNome(),

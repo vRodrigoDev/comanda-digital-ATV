@@ -1,4 +1,8 @@
 package br.com.comandadigital.dto;
 
-public record TagRequest(String nome) {
+import jakarta.validation.constraints.NotBlank;
+
+public record TagRequest(
+		@NotBlank(message = "Nome da tag é obrigatório") String nome
+) {
 }

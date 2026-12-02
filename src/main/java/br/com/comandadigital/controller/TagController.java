@@ -1,44 +1,39 @@
 package br.com.comandadigital.controller;
 
-import br.com.comandadigital.domain.TagProduto;
 import br.com.comandadigital.dto.TagRequest;
 import br.com.comandadigital.dto.TagResponse;
-import br.com.comandadigital.service.CatalogoService;
+import br.com.comandadigital.service.TagService;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.validation.annotation.Validated;
 
-import java.net.URI;
 import java.util.List;
 
 @RestController
 @RequestMapping("/tags")
+@Validated
 public class TagController {
 
-    private final CatalogoService catalogoService;
+    private final TagService tagService;
 
-    public TagController(CatalogoService catalogoService) {
-        this.catalogoService = catalogoService;
+    public TagController(TagService tagService) {
+        this.tagService = tagService;
     }
 
     @PostMapping
-    public ResponseEntity<TagResponse> criarTag(@RequestBody TagRequest request) {
-        TagProduto salva = catalogoService.criarTag(request.nome());
-        URI location = ServletUriComponentsBuilder.fromCurrentRequest()
-                .path("/{id}")
-                .buildAndExpand(salva.getId())
-                .toUri();
-        return ResponseEntity.created(location).body(TagResponse.from(salva));
+    public ResponseEntity<TagResponse> criarTag(@Valid @RequestBody TagRequest request) {
+        TagResponse salva = tagService.criarTag(request.nome());
+        return ResponseEntity.created(
+                org.springframework.web.servlet.support.ServletUriComponentsBuilder.fromCurrentRequest()
+                        .path("/{id}")
+                        .buildAndExpand(salva.id())
+                        .toUri()
+        ).body(salva);
     }
 
     @GetMapping
     public List<TagResponse> listarTags() {
-        return catalogoService.listarTags().stream()
-                .map(TagResponse::from)
-                .toList();
+        return tagService.listarTags();
     }
 }
